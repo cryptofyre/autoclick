@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "autoclick (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "autoclick (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
