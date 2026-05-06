@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="autoclick.Views.SequencePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="20,16,20,0" RowSpacing="14"
+          PointerPressed="Page_PointerPressed">
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition IsStaggeringEnabled="True" FromVerticalOffset="40" FromHorizontalOffset="0"/>
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Profile bar -->
+        <Grid Grid.Row="0" ColumnSpacing="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="ProfileNameBox" PlaceholderText="Profile name..."
+                     Grid.Column="0" VerticalAlignment="Center"/>
+            <Button Content="&#xE74E;" FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                    Grid.Column="1" ToolTipService.ToolTip="Save profile"
+                    Click="SaveProfile_Click" Padding="8,6"/>
+            <Button Content="&#xE8E5;" FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                    Grid.Column="2" ToolTipService.ToolTip="Load profile"
+                    Click="LoadProfile_Click" Padding="8,6"/>
+            <Button Content="&#xEDE1;" FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                    Grid.Column="3" ToolTipService.ToolTip="Export as file"
+                    Click="ExportProfile_Click" Padding="8,6"/>
+        </Grid>
+
+        <!-- Config row -->
+        <Grid Grid.Row="1" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <NumberBox x:Name="DelayBox" Header="Step delay (ms)"
+                       Value="100" Minimum="1"
+                       SpinButtonPlacementMode="Inline" Grid.Column="0"/>
+            <NumberBox x:Name="RepeatBox" Header="Repeat (0 = &#x221E;)"
+                       Value="0" Minimum="0"
+                       SpinButtonPlacementMode="Inline" Grid.Column="1"/>
+        </Grid>
+
+        <!-- Steps toolbar -->
+        <Grid Grid.Row="2" ColumnSpacing="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Grid.Column="0">
+                <FontIcon Glyph="&#xE8FD;" FontSize="14" Opacity="0.7"/>
+                <TextBlock Text="Steps" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            </StackPanel>
+            <Button x:Name="AddStepBtn" Content="+ Position" Grid.Column="1" Click="AddStep_Click"/>
+            <Button Content="+ Cursor" Grid.Column="2" Click="AddCursorStep_Click"
+                    ToolTipService.ToolTip="Add step using current cursor position on each run"/>
+            <Button Content="Clear" Grid.Column="3" Click="ClearSteps_Click"/>
+        </Grid>
+
+        <!-- Steps list -->
+        <ListView x:Name="StepsList" Grid.Row="3"
+                  CanReorderItems="True" AllowDrop="True"
+                  SelectionMode="Single"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1" CornerRadius="8"
+                  ContainerContentChanging="StepsList_ContainerContentChanging">
+            <ListView.ItemContainerTransitions>
+                <TransitionCollection>
+                    <AddDeleteThemeTransition/>
+                    <ReorderThemeTransition/>
+                    <EntranceThemeTransition IsStaggeringEnabled="True"/>
+                </TransitionCollection>
+            </ListView.ItemContainerTransitions>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="4,6" ColumnSpacing="6" MinHeight="32">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="StepIndex" Grid.Column="0" Opacity="0.5"
+                                   VerticalAlignment="Center" HorizontalAlignment="Center"
+                                   Style="{StaticResource CaptionTextBlockStyle}"/>
+                        <TextBlock x:Name="StepText" Grid.Column="1" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <Button Content="&#xE70F;" FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                Grid.Column="2" Padding="6,4"
+                                Tag="{Binding}" Click="EditStep_Click"/>
+                        <Button Content="&#xE74D;" FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                Grid.Column="3" Padding="6,4"
+                                Tag="{Binding}" Click="DeleteStep_Click"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Sticky bottom -->
+        <StackPanel Grid.Row="4" Padding="0,0,0,12" Spacing="6">
+            <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,0,0,6"/>
+            <Grid ColumnSpacing="6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="StartStopBtn" Grid.Column="0"
+                        Content="Run Sequence"
+                        HorizontalAlignment="Stretch"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Click="StartStop_Click" Height="36"/>
+                <ToggleButton x:Name="PinToggle" Grid.Column="1"
+                              Click="PinToggle_Click"
+                              ToolTipService.ToolTip="Always on top"
+                              Width="36" Height="36" Padding="0">
+                    <FontIcon Glyph="&#xE718;" FontSize="13"/>
+                </ToggleButton>
+            </Grid>
+            <TextBlock x:Name="HotkeyHint" HorizontalAlignment="Center" Opacity="0.4"
+                       Style="{StaticResource CaptionTextBlockStyle}"/>
+        </StackPanel>
+    </Grid>
+</Page>

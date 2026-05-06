@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="autoclick.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="20,16" Spacing="18">
+            <StackPanel.ChildrenTransitions>
+                <TransitionCollection>
+                    <RepositionThemeTransition/>
+                </TransitionCollection>
+            </StackPanel.ChildrenTransitions>
+
+            <!-- Hotkeys -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE765;" FontSize="14" Opacity="0.7"/>
+                <TextBlock Text="Hotkeys" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            </StackPanel>
+
+            <Grid RowSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="120"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/><RowDefinition/>
+                    <RowDefinition/><RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Start / Stop" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0"/>
+                <Button x:Name="StartStopKeyBtn" Grid.Row="0" Grid.Column="1"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Click="RecordHotkey_Click" Tag="StartStop"/>
+
+                <TextBlock Text="Pause / Resume" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0"/>
+                <Button x:Name="PauseKeyBtn" Grid.Row="1" Grid.Column="1"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Click="RecordHotkey_Click" Tag="Pause"/>
+
+                <TextBlock Text="Emergency Stop" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0"/>
+                <Button x:Name="EmergencyStopKeyBtn" Grid.Row="2" Grid.Column="1"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Click="RecordHotkey_Click" Tag="EmergencyStop"/>
+
+                <TextBlock Text="Lock Position" VerticalAlignment="Center" Grid.Row="3" Grid.Column="0"/>
+                <Button x:Name="PickPositionKeyBtn" Grid.Row="3" Grid.Column="1"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Click="RecordHotkey_Click" Tag="PickPosition"/>
+            </Grid>
+
+            <!-- General -->
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                <FontIcon Glyph="&#xE713;" FontSize="14" Opacity="0.7"/>
+                <TextBlock Text="General" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            </StackPanel>
+
+            <ToggleSwitch x:Name="OverlayToggle"
+                          Header="Show overlay while running"
+                          Toggled="OverlayToggle_Toggled"/>
+
+            <!-- Profiles -->
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                <FontIcon Glyph="&#xE8F1;" FontSize="14" Opacity="0.7"/>
+                <TextBlock Text="Profiles" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            </StackPanel>
+
+            <Grid ColumnSpacing="6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Content="Import profile..." Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        Click="ImportProfile_Click"/>
+                <Button Content="Refresh" Grid.Column="1"
+                        Click="RefreshProfiles_Click"/>
+            </Grid>
+
+            <ListView x:Name="ProfilesList"
+                      MaxHeight="200"
+                      BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                      BorderThickness="1" CornerRadius="8"
+                      SelectionMode="None">
+                <ListView.ItemContainerTransitions>
+                    <TransitionCollection>
+                        <AddDeleteThemeTransition/>
+                        <EntranceThemeTransition IsStaggeringEnabled="True"/>
+                    </TransitionCollection>
+                </ListView.ItemContainerTransitions>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnSpacing="8" Padding="4,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding}" Grid.Column="0" VerticalAlignment="Center"/>
+                            <Button Content="&#xE74D;" FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                    Grid.Column="1" Padding="6,4"
+                                    Tag="{Binding}" Click="DeleteProfile_Click"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- About -->
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                <FontIcon Glyph="&#xE946;" FontSize="14" Opacity="0.7"/>
+                <TextBlock Text="About" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            </StackPanel>
+            <TextBlock Opacity="0.6">
+                <Run Text="autoclick. v1.0.0"/>
+                <LineBreak/>
+                <Run Text="©️ cryptofyre 2026"/>
+                <LineBreak/>
+                <Run Text="Built with WinUI 3 &amp; .NET 8"/>
+            </TextBlock>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
